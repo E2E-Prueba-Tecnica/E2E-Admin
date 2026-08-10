@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/**
+ * Panel administrativo: papel claro, tinta oscura.
+ *
+ * Es el reverso deliberado de E2E-Client. Allí el azul-noche sostiene una
+ * conversación con AstroBot y el foco está en una sola burbuja; aquí hay que
+ * leer treinta cifras seguidas sin cansarse, y para eso el fondo claro con
+ * tarjetas blancas separa mejor los bloques que cualquier degradado.
+ */
+@theme {
+  /* Superficies */
+  --color-canvas:  #F5F7FB;
+  --color-surface: #FFFFFF;
+  --color-line:    #E2E8F0;
+  --color-line-soft: #F1F5F9;
+
+  /* Tinta */
+  --color-ink:      #0F172A;
+  --color-ink-soft: #475569;
+  --color-muted:    #94A3B8;
+
+  /* Marca del panel */
+  --color-brand:      #2A78D6;
+  --color-brand-deep: #1C5CAB;
+  --color-brand-soft: #EAF2FD;
+
+  /*
+   * Los colores de las series de las gráficas NO están aquí: viven en
+   * `shared/charts/palette.js`, porque las gráficas los reciben por props y
+   * tenerlos en los dos sitios garantizaba que tarde o temprano dejarían de
+   * coincidir. Aquí solo está lo que se usa como clase de Tailwind.
+   */
+}
+
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cifras en columnas: sin ancho fijo, un 1 y un 8 desalinean las tablas. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* La barra nativa de Windows es ancha y gris; aquí sobra sobre fondo claro. */
+.admin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
